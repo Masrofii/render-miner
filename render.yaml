@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: render-miner
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: WALLET
+        sync: false
+      - key: WORKER
+        value: render-forge
+      - key: POOL
+        value: rx.unmineable.com:3333
+      - key: COIN
+        value: monero
+      - key: THREADS
+        value: "1"
+      - key: RANDOMX_MODE
+        value: light
+      - key: TLS
+        value: "0"
